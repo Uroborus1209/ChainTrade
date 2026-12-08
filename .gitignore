@@ -1,0 +1,49 @@
+# 本地环境与密钥材料
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+
+# 本地身份配置与快照
+config/sdk_config*.yml
+config/*snapshot*.json
+config/backup*
+config/*.private
+final_snapshot.json
+sdk_config*.yml
+
+# 数据库、运行状态与日志
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+*.sock
+*.private
+*.state/
+*.state
+
+# 构建产物与依赖缓存
+node_modules/
+frontend/dist/
+backend/bin/
+contract/bin/
+bin/
+build/
+coverage/
+
+# 编辑器与操作系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

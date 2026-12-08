@@ -1,0 +1,1 @@
+<script setup lang="ts">import type {Role} from '../api/auth.ts';import {roleNames} from '../utils/display.ts';defineProps<{role:Role;identity:string}>()</script><template><span class="account-chip">{{roleNames[role]}} · {{identity}}</span></template>

@@ -1,0 +1,14 @@
+import {request,id,pageQuery} from './client.ts'
+import type {Int64} from '../utils/integers.ts'
+export type Page<T>={items:T[];has_more:boolean;next_cursor:string}
+export type Data=Record<string,unknown>
+export type Upload={upload_id:string;category:string;file_name:string;file_hash:string;file_uri:string;size_bytes:Int64;created_at:Int64}
+export type Operation={operation_id:string;identity_id:string;method:string;business_id:string;request_id:string;status:string;outcome:string;tx_id?:string;error_code?:string;reference_status?:string}
+export const categories=['CONTRACT','LETTER_OF_CREDIT','BILL_OF_LADING','SHIPMENT_EVIDENCE','INSPECTION_REPORT','CERTIFICATE_OF_ORIGIN','CUSTOMS_DECLARATION','COMMERCIAL_INVOICE','DELIVERY_RECEIPT'] as const
+const files='/api/v1/files/uploads', ops='/api/v1/operations'
+export const fileApi={list:(size=20,cursor='')=>request<Page<Upload>>(files+pageQuery(size,cursor)),get:(key:string)=>request<Upload>(files+'/'+id(key)),upload:(category:typeof categories[number],file:File)=>{if(!categories.includes(category)||file.size<1||file.size>20*1024*1024||!file.name.toLowerCase().endsWith('.pdf'))throw new TypeError('invalid PDF');const form=new FormData();form.append('category',category);form.append('file',file);return request<Upload>(files,{method:'POST',multipart:form})},download:(key:string)=>request<Blob>(files+'/'+id(key)+'/content',{pdf:true}),integrity:(key:string)=>request<Data>(files+'/'+id(key)+'/integrity')}
+export const operationApi={list:(size=20,cursor='')=>request<Page<Operation>>(ops+pageQuery(size,cursor)),get:(key:string)=>request<Operation>(ops+'/'+id(key)),reconcile:(key:string)=>request<Operation>(ops+'/'+id(key)+'/reconcile',{method:'POST'})}
+export const orderApi={lifecycle:(key:string)=>request<Data>('/api/v1/orders/'+id(key)+'/lifecycle'),contractFile:(key:string,version:Int64)=>request<Blob>('/api/v1/orders/'+id(key)+'/versions/'+id(String(version))+'/file',{pdf:true}),contractIntegrity:(key:string,version:Int64)=>request<Data>('/api/v1/orders/'+id(key)+'/versions/'+id(String(version))+'/integrity'),list:(size=20,cursor='',status?:string)=>request<Page<Data>>('/api/v1/orders'+pageQuery(size,cursor,status)),get:(key:string)=>request<Data>('/api/v1/orders/'+id(key))}
+export const identityApi={get:(key:string)=>request<Data>('/api/v1/identities/'+id(key))}
+export const healthApi={live:()=>request<Data>('/api/v1/health/live')}
+export const regulatoryApi={blSummary:(key:string)=>request<Data>('/api/v1/orders/'+id(key)+'/regulatory/bl/summary'),shipment:(key:string)=>request<Data>('/api/v1/orders/'+id(key)+'/shipments'),application:(key:string,application:string,kind:'inspections'|'origin-applications'|'customs-applications')=>request<Data>('/api/v1/orders/'+id(key)+'/'+kind+'/'+id(application)),list:(size=20,cursor='')=>request<Page<Data>>('/api/v1/regulatory/orders'+pageQuery(size,cursor).replace('page_size=','limit='))}

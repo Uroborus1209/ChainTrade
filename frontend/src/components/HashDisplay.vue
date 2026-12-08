@@ -1,0 +1,2 @@
+<script setup lang="ts">import {ref} from 'vue';const p=defineProps<{value:unknown}>();const note=ref('');async function copy(){try{await navigator.clipboard.writeText(String(p.value));note.value='已复制'}catch{note.value='复制失败，请手动选取'}} </script>
+<template><span class="hash" v-if="typeof value==='string'&&value"><code :title="value">{{value}}</code><button class="text-button" @click="copy">复制</button><small aria-live="polite">{{note}}</small></span><span v-else>—</span></template>

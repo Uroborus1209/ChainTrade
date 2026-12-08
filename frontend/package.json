@@ -1,0 +1,35 @@
+{
+  "name": "chaintrade-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.23.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && vite build"
+  },
+  "dependencies": {
+    "vue": "~3.5.0",
+    "vue-router": "~4.6.0",
+    "pinia": "~3.0.0",
+    "element-plus": "^2.11.0",
+    "echarts": "^6.0.0"
+  },
+  "devDependencies": {
+    "vite": "~8.3.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "~5.9.0",
+    "vue-tsc": "^3.0.0",
+    "@types/node": "^24.0.0",
+    "vitest": "~4.1.0",
+    "@vue/test-utils": "^2.4.0",
+    "@playwright/test": "^1.56.0",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.46.0",
+    "eslint-plugin-vue": "^10.5.0",
+    "prettier": "^3.6.0"
+  }
+}

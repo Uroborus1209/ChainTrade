@@ -1,0 +1,1 @@
+<script setup lang="ts">import {display} from '../utils/display.ts';defineProps<{version:unknown;revision:unknown}>()</script><template><span title="正式版本 / 修订号">{{display(version)}} / {{display(revision)}}</span></template>
